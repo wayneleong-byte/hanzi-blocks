@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>漢字積木 · 42 個關鍵字，砌出 614 個字形</title>
+<meta name="description" content="給老師與家長的部件教學教具：砌字工坊、拆字探測、部件闖關、部件圖鑑與備課地圖。依據黃沛榮《漢字教學的理論與實踐》。">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23FF4A2B'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='%23FFF3EA' font-family='serif' font-weight='700'%3E木%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="bg-aura"></div>
+<div class="bg-rule"></div>
+<div class="bg-grain"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-seal" aria-hidden="true">木</div>
+    <div>
+      <div class="brand-name">漢字積木</div>
+      <div class="brand-sub">Component Workshop</div>
+    </div>
+  </div>
+  <div class="thesis" title="黃沛榮（2003）書中示範數字">
+    <b>42</b><i>關鍵字</i><span class="dim">→</span><b>88</b><i>部件</i><span class="dim">→</span><b class="t614">614</b><i>字形</i>
+  </div>
+  <div class="top-spacer"></div>
+  <div class="top-actions">
+    <button class="btn icon" id="soundBtn" title="音效開關" aria-label="音效開關"></button>
+    <button class="btn sm ghost" id="guideBtn">用法</button>
+  </div>
+</header>
+
+<nav class="rail" id="rail" aria-label="主要功能">
+  <div class="rail-label">教學工具</div>
+  <button class="navitem active" data-view="lab"><span class="glyph">砌</span><span>積木工坊<small>BUILD</small></span></button>
+  <button class="navitem" data-view="analyze"><span class="glyph">拆</span><span>拆字探測<small>ANALYZE</small></span></button>
+  <button class="navitem" data-view="play"><span class="glyph">闖</span><span>部件闖關<small>PLAY</small></span></button>
+  <div class="rail-label">老師專區</div>
+  <button class="navitem" data-view="atlas"><span class="glyph">鑑</span><span>部件圖鑑<small>ATLAS</small></span></button>
+  <button class="navitem" data-view="prep"><span class="glyph">備</span><span>備課地圖<small>LESSON</small></span></button>
+  <button class="navitem" data-view="theory"><span class="glyph">理</span><span>教學原理<small>METHOD</small></span></button>
+  <div class="rail-foot">
+    <div class="rail-stat"><span>教具收錄</span><b id="railTotal">—</b></div>
+    <div class="rail-stat"><span>我的印章</span><b id="railStamps">0</b></div>
+    <div class="rail-stat"><span>最佳分數</span><b id="railBest">0</b></div>
+  </div>
+</nav>
+
+<main>
+  <section class="view active" id="view-lab" aria-label="積木工坊"></section>
+  <section class="view" id="view-analyze" aria-label="拆字探測"></section>
+  <section class="view" id="view-play" aria-label="部件闖關"></section>
+  <section class="view" id="view-atlas" aria-label="部件圖鑑"></section>
+  <section class="view" id="view-prep" aria-label="備課地圖"></section>
+  <section class="view" id="view-theory" aria-label="教學原理"></section>
+</main>
+
+<div id="toasts" aria-live="polite"></div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <div style="flex:1;min-width:0">
+      <div class="eyebrow" style="margin:0">部件檔案</div>
+      <div id="drawerTitle" class="han" style="font-size:24px;font-weight:700"></div>
+    </div>
+    <button class="btn icon ghost" id="drawerClose" aria-label="關閉">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+<div class="modal-wrap" id="modalWrap" role="dialog" aria-modal="true">
+  <div class="modal" id="modal"></div>
+</div>
+<div id="print-area"></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
