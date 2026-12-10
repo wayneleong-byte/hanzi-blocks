@@ -224,9 +224,13 @@ export function makeFX(canvas) {
   function size() {
     const r = canvas.getBoundingClientRect();
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.max(1, Math.round(r.width * dpr));
-    canvas.height = Math.max(1, Math.round(r.height * dpr));
-    ctx2.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const bw = Math.max(1, Math.round(r.width * dpr));
+    const bh = Math.max(1, Math.round(r.height * dpr));
+    if (canvas.width !== bw || canvas.height !== bh) {
+      canvas.width = bw;
+      canvas.height = bh;
+      ctx2.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
     return r;
   }
   function loop() {

@@ -558,7 +558,7 @@ label.lbl { display: block; font-family: var(--ff-mono); font-size: 10px; letter
 .opt.right { outline: 3px solid var(--ok); outline-offset: 3px; }
 .opt.wrong { outline: 3px solid var(--danger); outline-offset: 3px; animation: tileShake .4s; }
 
-#fx { position: absolute; inset: 0; pointer-events: none; z-index: 30; }
+#fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 30; }
 
 .game-over-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 16px 0; }
 .stars { font-size: 34px; letter-spacing: .12em; color: var(--huang); text-align: center; margin: 6px 0 2px; }
@@ -1663,9 +1663,13 @@ function makeFX(canvas) {
   function size() {
     const r = canvas.getBoundingClientRect();
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.max(1, Math.round(r.width * dpr));
-    canvas.height = Math.max(1, Math.round(r.height * dpr));
-    ctx2.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const bw = Math.max(1, Math.round(r.width * dpr));
+    const bh = Math.max(1, Math.round(r.height * dpr));
+    if (canvas.width !== bw || canvas.height !== bh) {
+      canvas.width = bw;
+      canvas.height = bh;
+      ctx2.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
     return r;
   }
   function loop() {
